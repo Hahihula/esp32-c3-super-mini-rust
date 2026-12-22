@@ -58,7 +58,7 @@ fn main() -> ! {
     let dc = Output::new(peripherals.GPIO2, Level::Low, OutputConfig::default());
     let cs = Output::new(peripherals.GPIO3, Level::High, OutputConfig::default());
 
-    // --- SPI Setup (esp-hal 1.1.1 API) ---
+    // --- SPI Setup (esp-hal 1.3.0 API) ---
     let spi = Spi::new(
         peripherals.SPI2,
         SpiConfig::default()

@@ -57,6 +57,8 @@ struct CalibrationData {
     dig_p9: i16,
 }
 
+esp_bootloader_esp_idf::esp_app_desc!();
+
 #[main]
 fn main() -> ! {
     let peripherals = esp_hal::init(esp_hal::Config::default());
