@@ -51,6 +51,11 @@ You can also copy the .cargo/config.toml and build.rs files from this repository
 
   Wiring: SCK=GPIO6, MOSI=GPIO7, RST=GPIO10, DC=GPIO2, CS=GPIO3, BLK=GPIO4.
 
+- [vl53l0x](examples/vl53l0x.rs) — VL53L0X time-of-flight distance sensor: single-shot and continuous ranging, data-ready and threshold interrupts.
+  `cargo espflash flash --release --example vl53l0x`
+
+  Wiring: VIN=3V3, GND=GND, SCL=GPIO4, SDA=GPIO3, GPIO1 (interrupt)=GPIO1, XSHUT=GPIO0. The onboard LED lights up while something is closer than 10 cm. If the distances are too short, press BOOT at the start to calibrate the crosstalk.
+
 ## Simulate
 
 There is the [wokwi simulator](https://wokwi.com/) and in the wokwi_board folder is custom board for it, so you can test your code without touching the real board. You just need:
