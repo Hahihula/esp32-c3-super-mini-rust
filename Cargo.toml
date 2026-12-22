@@ -20,6 +20,7 @@ smoltcp = { version = "0.14", default-features=false, features = [ "proto-ipv4",
 critical-section = "1.2"
 esp-bootloader-esp-idf = { version="0.7", features=["esp32c3"]}
 
+vl53l0x = "1.2"
 gc9a01-rs = { version = "0.5", features = ["graphics"] }
 display-interface = "0.5"
 display-interface-spi = "0.5"

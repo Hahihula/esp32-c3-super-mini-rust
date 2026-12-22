@@ -34,6 +34,8 @@ fn handler() {
             return;
         };
         if button.is_interrupt_set() {
+            // Without this the handler would be called again and again
+            button.clear_interrupt();
             println!("Button pressed");
             if *led_state {
                 *led_state = false;
