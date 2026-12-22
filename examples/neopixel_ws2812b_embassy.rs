@@ -13,8 +13,7 @@ use embassy_time::{Duration, Timer};
 use esp_backtrace as _;
 use esp_hal::{
     gpio::Level,
-    interrupt::software::SoftwareInterruptControl,
-    rmt::{PulseCode, Rmt, TxChannelConfig, TxChannelCreator},
+    rmt::{PulseCode, Rmt, RmtConfig, TxConfig},
     rng::Rng,
     time::Rate,
     timer::timg::TimerGroup,
@@ -52,17 +51,20 @@ fn create_led_bits(r: u8, g: u8, b: u8) -> [PulseCode; 25] {
 async fn main(_spawner: Spawner) {
     let peripherals = esp_hal::init(esp_hal::Config::default());
 
-    let sw_int = SoftwareInterruptControl::new(peripherals.SW_INTERRUPT);
     let timg0 = TimerGroup::new(peripherals.TIMG0);
-    esp_rtos::start(timg0.timer0, sw_int.software_interrupt0);
+    esp_rtos::start(timg0.timer0);
 
     let freq = Rate::from_mhz(80);
 
-    let rmt = Rmt::new(peripherals.RMT, freq).unwrap().into_async();
+    let rmt = Rmt::new(peripherals.RMT, RmtConfig::default().with_frequency(freq))
+        .unwrap()
+        .into_async();
 
     let mut channel = rmt
-        .channel0
-        .configure_tx(&TxChannelConfig::default().with_clk_divider(1))
+        .async_tx_channel(
+            peripherals.RMT_CH0,
+            TxConfig::default().with_tick_rate(freq),
+        )
         .unwrap()
         .with_pin(peripherals.GPIO4);
 
@@ -76,7 +78,7 @@ async fn main(_spawner: Spawner) {
             let b = rng.random() % 25;
 
             let data = create_led_bits(r as u8, g as u8, b as u8);
-            channel.transmit(&data).await.unwrap();
+            channel.transmit_async(&data).await.unwrap();
         }
         Timer::after(Duration::from_millis(100)).await;
     }

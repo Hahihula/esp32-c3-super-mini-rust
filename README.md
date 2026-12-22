@@ -6,7 +6,7 @@ inspired by this great repository -> https://github.com/sidharthmohannair/Tutori
 
 <img src="https://github.com/sidharthmohannair/Tutorial-ESP32-C3-Super-Mini/blob/main/images/pinout%20ESP32_supermini.jpg?raw=true" alt="board pinout" height="250">
 
-You can find most of the information about the board there. Here I just want to stash some basic RUST examples compatible with esp_hal v0.23.1
+You can find most of the information about the board there. Here I just want to stash some basic RUST examples compatible with esp_hal v1.3.0
 
 You can also copy the .cargo/config.toml and build.rs files from this repository if you just want to build some rust code for the board.
 

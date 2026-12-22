@@ -26,6 +26,8 @@ const INIT_PARAM2: u8 = 0x00;
 const MEASURE_PARAM1: u8 = 0x33;
 const MEASURE_PARAM2: u8 = 0x00;
 
+esp_bootloader_esp_idf::esp_app_desc!();
+
 #[main]
 fn main() -> ! {
     let peripherals = esp_hal::init(esp_hal::Config::default());

@@ -34,10 +34,12 @@ fn main() -> ! {
     ledc.set_global_slow_clock(LSGlobalClkSource::APBClk);
 
     // 2. Configure a low-speed timer
+    // The hardware fade engine does at most 1023 steps per fade, so a 0-100% fade
+    // needs a duty resolution of 10 bits or less.
     let mut lstimer0 = ledc.timer::<LowSpeed>(timer::Number::Timer0);
     lstimer0
         .configure(timer::config::Config {
-            duty: timer::config::Duty::Duty13Bit,
+            duty: timer::config::Duty::Duty10Bit,
             clock_source: LSClockSource::APBClk,
             frequency: Rate::from_khz(5),
         })
@@ -55,14 +57,14 @@ fn main() -> ! {
 
     loop {
         println!("Fade in...");
-        // 0% -> 100% over 2000 ms using the hardware fade engine
+        // 0% -> 100% over 10 s using the hardware fade engine
         channel0.start_duty_fade(0, 100, 10000).unwrap();
         while channel0.is_duty_fade_running() {}
 
         delay.delay_millis(500);
 
         println!("Fade out...");
-        // 100% -> 0% over 2000 ms
+        // 100% -> 0% over 10 s
         channel0.start_duty_fade(100, 0, 10000).unwrap();
         while channel0.is_duty_fade_running() {}
 
